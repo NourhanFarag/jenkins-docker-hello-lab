@@ -5,28 +5,25 @@ pipeline {
     stages {
         stage('Hello World') {
             steps {
-                echo 'Hello World'
+                echo 'Hello Node.js'
             }
         }
 
         stage('Run Script') {
             steps {
-                sh '''
-                    chmod +x hello.sh
-                    ./hello.sh
-                '''
+                sh 'bash hello.sh'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t hello-lab:latest .'
+                sh 'docker build -t hello-nodejs:latest .'
             }
         }
 
         stage('Run Docker Container') {
             steps {
-                sh 'docker run -d -p 127.0.0.1:5000:5000 --name hello-jenkins hello-lab:latest'
+                sh 'docker run -d -p 127.0.0.1:3000:3000 --name hello-nodejs hello-nodejs:latest'
             }
         }
     }

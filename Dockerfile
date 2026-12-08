@@ -1,18 +1,10 @@
-# Use the official Python base image
-FROM python:3.9-slim
 
-# Set the working directory
+FROM node:22-alpine
+
 WORKDIR /app
 
-# Install Python dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY hello.js .
 
-# Copy the Python script into the container
-COPY hello.py .
+EXPOSE 3000
 
-# Expose port 5000 for the Flask app
-EXPOSE 5000
-
-# Run the Python script
-CMD ["python", "hello.py"]
+CMD ["node", "hello.js"]
