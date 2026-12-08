@@ -1,18 +1,8 @@
-# Use the official Python base image
-FROM python:3.9-slim
 
-# Set the working directory
-WORKDIR /app
+FROM nginx:alpine
 
-# Install Python dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY index.html /usr/share/nginx/html/index.html
 
-# Copy the Python script into the container
-COPY hello.py .
+EXPOSE 80
 
-# Expose port 5000 for the Flask app
-EXPOSE 5000
-
-# Run the Python script
-CMD ["python", "hello.py"]
+CMD ["nginx", "-g", "daemon off;"]
