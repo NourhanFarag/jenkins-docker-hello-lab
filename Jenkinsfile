@@ -5,28 +5,25 @@ pipeline {
     stages {
         stage('Hello World') {
             steps {
-                echo 'Hello World'
+                echo 'Hello Python'
             }
         }
 
         stage('Run Script') {
             steps {
-                sh '''
-                    chmod +x hello.sh
-                    ./hello.sh
-                '''
+                sh 'bash hello.sh'
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Pull Docker Image') {
             steps {
-                sh 'docker build -t hello-lab:latest .'
+                sh 'docker pull nourhan17/hello-python:latest'
             }
         }
 
         stage('Run Docker Container') {
             steps {
-                sh 'docker run -d -p 127.0.0.1:5000:5000 --name hello-jenkins hello-lab:latest'
+                sh 'docker run -d -p 127.0.0.1:5000:5000 --name hello-jenkins nourhan17/hello-python:latest'
             }
         }
     }
